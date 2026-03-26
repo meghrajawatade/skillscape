@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkillScape — AI-Powered Career Progression Simulator. Visualize career paths in 3D, get AI-driven skill recommendations, and gamify your learning journey.">
+  <title>SkillScape — See Where Your Skills Take You</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="landing-nav">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="font-size: 1.5rem;">🚀</span>
+      <span class="sidebar-logo">SkillScape</span>
+    </div>
+    <div style="display: flex; gap: 12px;">
+      <a href="/login" class="btn btn-ghost btn-sm">Login</a>
+      <a href="/signup" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <h1>See Where Your Skills Take You</h1>
+      <p class="hero-tagline">AI-powered career mapping. 3D path visualization. Gamified learning. Your career GPS starts here.</p>
+      <div class="hero-buttons">
+        <a href="/signup" class="btn btn-primary btn-lg">🚀 Get Started Free</a>
+        <a href="/login" class="btn btn-secondary btn-lg">Sign In</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section">
+    <h2>Supercharge Your Career</h2>
+    <div class="grid-3" style="margin-top: 40px;">
+      <div class="glass-card feature-card" style="animation: slideUp 0.6s ease 0.1s both;">
+        <div class="feature-icon">🌐</div>
+        <h4>3D Career Explorer</h4>
+        <p>Visualize career paths as an interactive 3D node graph. Discover roles within your reach and find the shortest path to your dream job.</p>
+      </div>
+      <div class="glass-card feature-card" style="animation: slideUp 0.6s ease 0.2s both;">
+        <div class="feature-icon">🤖</div>
+        <h4>AI Recommendations</h4>
+        <p>Our AI engine analyzes your skills and recommends the next best skill to learn, with clear reasoning and career impact.</p>
+      </div>
+      <div class="glass-card feature-card" style="animation: slideUp 0.6s ease 0.3s both;">
+        <div class="feature-icon">⏳</div>
+        <h4>Timeline Simulator</h4>
+        <p>Set a target role and timeframe. We generate a week-by-week learning plan with milestones and resource recommendations.</p>
+      </div>
+      <div class="glass-card feature-card" style="animation: slideUp 0.6s ease 0.4s both;">
+        <div class="feature-icon">📊</div>
+        <h4>Smart Dashboard</h4>
+        <p>Track your skill portfolio, career match percentages, weekly progress, and AI insights — all in one place.</p>
+      </div>
+      <div class="glass-card feature-card" style="animation: slideUp 0.6s ease 0.5s both;">
+        <div class="feature-icon">🏆</div>
+        <h4>Gamification</h4>
+        <p>Earn points, unlock badges, and climb the leaderboard. Learning is more fun when it's a game.</p>
+      </div>
+      <div class="glass-card feature-card" style="animation: slideUp 0.6s ease 0.6s both;">
+        <div class="feature-icon">🎯</div>
+        <h4>Skill Tracker</h4>
+        <p>Organize skills by category, rate your proficiency, and watch your expertise grow over time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <h2>Start Your Journey Today</h2>
+    <p>Join thousands of professionals and students mapping their career future with SkillScape.</p>
+    <a href="/signup" class="btn btn-primary btn-lg">🚀 Create Free Account</a>
+  </section>
+
+  <!-- Footer -->
+  <footer style="text-align: center; padding: 40px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem;">
+    <p>© 2024 SkillScape. Built with passion for career growth.</p>
+  </footer>
+
+  <!-- Three.js for Hero -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    // Floating skill nodes in hero
+    (function() {
+      const canvas = document.getElementById('hero-canvas');
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Particles
+      const particleCount = 200;
+      const geometry = new THREE.BufferGeometry();
+      const positions = new Float32Array(particleCount * 3);
+      const colors = new Float32Array(particleCount * 3);
+
+      const colorPalette = [
+        [0.655, 0.545, 0.98],   // muted purple
+        [0.44, 0.44, 0.46],    // zinc-500
+        [0.63, 0.63, 0.66],    // zinc-400
+        [0.82, 0.82, 0.84],    // zinc-300
+        [0.38, 0.38, 0.42],    // zinc-600
+      ];
+
+      for (let i = 0; i < particleCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 20;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+
+        const color = colorPalette[Math.floor(Math.random() * colorPalette.length)];
+        colors[i * 3] = color[0];
+        colors[i * 3 + 1] = color[1];
+        colors[i * 3 + 2] = color[2];
+      }
+
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      const material = new THREE.PointsMaterial({
+        size: 0.08,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.8,
+        sizeAttenuation: true
+      });
+
+      const points = new THREE.Points(geometry, material);
+      scene.add(points);
+
+      // Connection lines between nearby particles
+      const lineGeometry = new THREE.BufferGeometry();
+      const linePositions = [];
+      for (let i = 0; i < particleCount; i++) {
+        for (let j = i + 1; j < particleCount; j++) {
+          const dx = positions[i*3] - positions[j*3];
+          const dy = positions[i*3+1] - positions[j*3+1];
+          const dz = positions[i*3+2] - positions[j*3+2];
+          const dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
+          if (dist < 3) {
+            linePositions.push(positions[i*3], positions[i*3+1], positions[i*3+2]);
+            linePositions.push(positions[j*3], positions[j*3+1], positions[j*3+2]);
+          }
+        }
+      }
+      lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+      const lineMaterial = new THREE.LineBasicMaterial({ color: 0x3f3f46, transparent: true, opacity: 0.15 });
+      const lines = new THREE.LineSegments(lineGeometry, lineMaterial);
+      scene.add(lines);
+
+      camera.position.z = 8;
+
+      let mouseX = 0, mouseY = 0;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        points.rotation.x += 0.001;
+        points.rotation.y += 0.002;
+        lines.rotation.x += 0.001;
+        lines.rotation.y += 0.002;
+        camera.position.x += (mouseX * 0.5 - camera.position.x) * 0.02;
+        camera.position.y += (-mouseY * 0.5 - camera.position.y) * 0.02;
+        camera.lookAt(scene.position);
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    })();
+  </script>
+</body>
+</html>

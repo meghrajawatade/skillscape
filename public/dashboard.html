@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — SkillScape</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-layout" id="app">
+    <!-- Sidebar injected by JS -->
+    <main class="main-content page-enter">
+      <div class="top-bar">
+        <button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open'); document.querySelector('.sidebar-overlay').classList.toggle('show');">☰</button>
+        <h1>Dashboard</h1>
+        <div id="user-greeting" style="color: var(--muted); font-size: 0.9rem;"></div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="grid-3" id="stat-cards" style="margin-bottom: 32px;">
+        <div class="glass-card stat-card">
+          <div class="stat-icon purple">🎯</div>
+          <div>
+            <div class="stat-value" id="total-skills">0</div>
+            <div class="stat-label">Total Skills</div>
+          </div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-icon green">⭐</div>
+          <div>
+            <div class="stat-value" id="avg-proficiency">0</div>
+            <div class="stat-label">Avg Proficiency</div>
+          </div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-icon yellow">🏆</div>
+          <div>
+            <div class="stat-value" id="total-points">0</div>
+            <div class="stat-label">Total Points</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 32px;">
+        <!-- AI Recommendation -->
+        <div class="glass-card">
+          <h4 style="margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">🤖 AI Recommendation</h4>
+          <div id="recommendation">
+            <div class="empty-state" style="padding: 20px;">
+              <div class="spinner spinner-sm" style="margin: 0 auto 12px;"></div>
+              <p style="font-size: 0.85rem;">Analyzing your skills...</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Top Skill -->
+        <div class="glass-card">
+          <h4 style="margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">💎 Top Skill</h4>
+          <div id="top-skill">
+            <div class="empty-state" style="padding: 20px;">
+              <p style="font-size: 0.85rem;">Add skills to see your top performer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Career Matches -->
+      <div class="glass-card" style="margin-bottom: 32px;">
+        <h4 style="margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">📍 Career Match</h4>
+        <div id="career-matches"></div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Weekly Progress Chart -->
+        <div class="glass-card">
+          <h4 style="margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">📊 Weekly Progress</h4>
+          <canvas id="weekly-chart" height="200"></canvas>
+        </div>
+        
+        <!-- Recent Badges -->
+        <div class="glass-card">
+          <h4 style="margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">🏅 Recent Badges</h4>
+          <div id="recent-badges"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

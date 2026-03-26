@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Explorer — SkillScape</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { overflow: hidden; }
+    #scene-container { position: fixed; inset: 0; z-index: 1; }
+    .explorer-ui { position: fixed; z-index: 10; }
+    .explorer-header { top: 0; left: 0; right: 0; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; background: rgba(13,13,20,0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .explorer-controls { bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; }
+    #info-panel { display: none; }
+  </style>
+</head>
+<body>
+  <div id="scene-container"></div>
+
+  <div class="explorer-ui explorer-header">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <a href="/dashboard" class="btn btn-ghost btn-sm">← Back</a>
+      <h3 style="margin: 0;">🌐 Career Explorer</h3>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <select class="form-select" id="target-role" style="width: 220px; padding: 8px 12px; font-size: 0.85rem;">
+        <option value="">Select target role...</option>
+      </select>
+      <button class="btn btn-primary btn-sm" id="find-path-btn" onclick="findPath()">🔍 Find My Path</button>
+    </div>
+  </div>
+
+  <div class="explorer-ui explorer-controls">
+    <button class="btn btn-secondary btn-sm" onclick="resetCamera()">🔄 Reset View</button>
+    <button class="btn btn-secondary btn-sm" onclick="toggleLabels()">🏷️ Labels</button>
+  </div>
+
+  <div class="explorer-ui info-panel glass-card" id="info-panel">
+    <button class="close-btn" onclick="document.getElementById('info-panel').style.display='none'">✕</button>
+    <div id="info-content"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/career-explorer.js"></script>
+</body>
+</html>

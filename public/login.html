@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — SkillScape</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card glass-card page-enter">
+      <div style="text-align:center; margin-bottom: 24px;">
+        <span style="font-size:2rem;">🚀</span>
+        <span class="sidebar-logo" style="font-size: 1.5rem;">SkillScape</span>
+      </div>
+      <h2>Welcome Back</h2>
+      <p class="auth-subtitle">Sign in to continue your career journey</p>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="email" placeholder="john@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">Sign In →</button>
+      </form>
+      
+      <div class="auth-footer">
+        Don't have an account? <a href="/signup">Create one</a>
+      </div>
+      
+      <div style="text-align: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+        <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 8px;">Demo accounts:</p>
+        <p style="font-size: 0.75rem; color: var(--muted);">alex@demo.com / demo123</p>
+        <p style="font-size: 0.75rem; color: var(--muted);">admin@skillscape.com / admin123</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

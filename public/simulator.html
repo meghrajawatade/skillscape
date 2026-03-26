@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timeline Simulator — SkillScape</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-layout" id="app">
+    <main class="main-content page-enter">
+      <div class="top-bar">
+        <button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open'); document.querySelector('.sidebar-overlay').classList.toggle('show');">☰</button>
+        <h1>Timeline Simulator</h1>
+      </div>
+
+      <!-- Controls -->
+      <div class="glass-card" style="margin-bottom: 32px;">
+        <h4 style="margin-bottom: 16px;">⏳ Generate Your Learning Plan</h4>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end;">
+          <div class="form-group" style="flex: 1; min-width: 200px; margin: 0;">
+            <label class="form-label">Target Role</label>
+            <select class="form-select" id="target-role">
+              <option value="">Select a career role...</option>
+            </select>
+          </div>
+          <div class="form-group" style="min-width: 160px; margin: 0;">
+            <label class="form-label">Timeframe</label>
+            <select class="form-select" id="duration">
+              <option value="3 months">3 months</option>
+              <option value="6 months" selected>6 months</option>
+              <option value="1 year">1 year</option>
+              <option value="2 years">2 years</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="generateTimeline()">Generate Plan →</button>
+        </div>
+      </div>
+
+      <!-- Existing Timelines -->
+      <div id="timelines-container"></div>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/simulator.js"></script>
+</body>
+</html>

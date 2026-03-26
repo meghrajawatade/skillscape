@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — SkillScape</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card glass-card page-enter">
+      <div style="text-align:center; margin-bottom: 24px;">
+        <span style="font-size:2rem;">🚀</span>
+        <span class="sidebar-logo" style="font-size: 1.5rem;">SkillScape</span>
+      </div>
+      <h2>Create Account</h2>
+      <p class="auth-subtitle">Start mapping your career journey</p>
+      
+      <form id="signup-form">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" id="name" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="email" placeholder="john@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="password" placeholder="Min 6 characters" required minlength="6">
+        </div>
+        <div class="form-group">
+          <label class="form-label">I am a</label>
+          <select class="form-select" id="currentRole">
+            <option value="Student">Student</option>
+            <option value="Professional">Professional</option>
+            <option value="Job Seeker">Job Seeker</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Select Your Skills (optional)</label>
+          <div class="multi-select" id="skill-select"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">Create Account →</button>
+      </form>
+      
+      <div class="auth-footer">
+        Already have an account? <a href="/login">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/signup.js"></script>
+</body>
+</html>
